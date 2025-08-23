@@ -75,7 +75,7 @@ trait SvgModule { self: Base =>
       for {
         drawing <- IO { picture(algebra) }
         (bb, rdr) = drawing.run(List.empty).value
-        (_, (tags, set, a)) = rdr.run(Transform.verticalReflection).value
+        (_, (tags, set, a)) = rdr.run(Transform.identity).value
         tagsWithGradients = svg.g(svg.defs(set.toList*), tags)
       } yield (bb, tagsWithGradients, a)
     }

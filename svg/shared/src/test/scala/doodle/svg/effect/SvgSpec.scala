@@ -45,7 +45,7 @@ class SvgSpec
         svgTags.defs(),
         svgTags.circle(
           svgAttrs.transform := Svg.toSvgTransform(
-            Transform.verticalReflection
+            Transform.identity
           ),
           svgAttrs.style := Svg
             .toStyle(Some(blackStroke), None, mutable.Set.empty),

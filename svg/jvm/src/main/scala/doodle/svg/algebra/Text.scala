@@ -56,7 +56,8 @@ trait TextModule extends JvmBase {
         val style = Svg.toStyle(stroke, fill, set)
         val elt = Svg.textTag(text, font, style)(
           bundle.svgAttrs.x := -(bounds.getMinX() + bounds.getWidth()) / 2.0,
-          bundle.svgAttrs.y := (bounds.getMinY() + bounds.getHeight()) / 2.0
+          bundle.svgAttrs.y := (bounds.getMinY() + bounds.getHeight()) / 2.0,
+          bundle.svgAttrs.transform := Svg.toSvgTransform(tx)
         )
 
         (elt, set, ())
